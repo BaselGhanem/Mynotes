@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#099999"/><path d="M136 346V166h42l78 105 78-105h42v180h-42V234l-78 101-78-101v112z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Mynotes">
+  <defs>
+    <linearGradient id="pine" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#286552"/>
+      <stop offset="1" stop-color="#102E29"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FFFBED"/>
+      <stop offset="1" stop-color="#DED2AE"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#pine)"/>
+  <rect x="14" y="14" width="484" height="484" rx="105" fill="none" stroke="#F5EED5" stroke-opacity=".19" stroke-width="2"/>
+  <path d="M132 328V181c0-15 18-23 29-13l95 83 95-83c11-10 29-2 29 13v147a15 15 0 0 1-15 15h-8a15 15 0 0 1-15-15v-99l-75 66a17 17 0 0 1-22 0l-75-66v99a15 15 0 0 1-15 15h-8a15 15 0 0 1-15-15Z" fill="url(#paper)"/>
+  <path d="M256 251l95-83c11-10 29-2 29 13v147a15 15 0 0 1-15 15h-8a15 15 0 0 1-15-15v-99l-75 66a17 17 0 0 1-11 4Z" fill="#E7D8AE"/>
+  <path d="M318 158l24-17v68l-12-5-12 20Z" fill="#CA9C4C"/>
+</svg>

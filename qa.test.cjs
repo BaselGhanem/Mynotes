@@ -8,8 +8,15 @@ const a={...M.empty(),id:"a",title:"one"},b={...M.empty(),id:"b",title:"two",dep
 const map=new Map(),handlers={},el=id=>{if(!map.has(id))map.set(id,{id,innerHTML:"",textContent:"",value:"",hidden:false,inert:id==="shell",open:false,dataset:{},events:{},values:{},classList:{contains(){return false},remove(){},toggle(){}},setAttribute(){},addEventListener(k,fn){this.events[k]=fn},focus(){},click(){},querySelector(){return {focus(){}}},showModal(){this.open=true},close(){this.open=false;this.events.close?.()}});return map.get(id)};const doc={getElementById:el,documentElement:{dataset:{}},addEventListener:(k,fn)=>handlers[k]=fn,activeElement:{tagName:"BODY"}};win.addEventListener=()=>{};
 class FakeFormData{constructor(form){this.v=form.values}get(k){const v=this.v[k];return Array.isArray(v)?v[0]??null:v??null}has(k){return Object.hasOwn(this.v,k)}getAll(k){const v=this.v[k];return Array.isArray(v)?v:v===undefined?[]:[v]}}
 new Function("window","document","localStorage","sessionStorage","navigator","location","matchMedia","setInterval","setTimeout","clearTimeout","structuredClone","FormData","confirm",files["app.js"])(win,doc,local,session,{}, {protocol:"https:"},()=>({matches:false}),()=>0,()=>0,()=>{},x=>JSON.parse(JSON.stringify(x)),FakeFormData,()=>true);
-el("pin").value="0000";el("login").events.submit({preventDefault(){}});check(el("err").textContent.includes("غير صحيح"),"Wrong PIN rejected");el("pin").value="2505";el("login").events.submit({preventDefault(){}});check(el("lock").hidden&&el("main").innerHTML.includes("141"),"Correct PIN and dashboard");
 const click=(act,ds={})=>handlers.click({target:{closest:()=>({dataset:{act,...ds}})},preventDefault(){}});
+const digits=code=>[...code].forEach(value=>click("pin-digit",{value}));
+digits("0000");check(el("err").textContent.includes("غير صحيح")&&el("pinDots").dataset.length==="0","Wrong PIN clears masked digits");
+digits("29");click("pin-erase");digits("5");check(el("pinDots").dataset.length==="2","Delete last keypad digit");
+click("pin-clear");check(el("pinDots").dataset.length==="0","Clear keypad");
+digits("2505");check(el("lock").hidden&&el("main").innerHTML.includes("141"),"Correct keypad PIN and dashboard");
+el("mobileSettings").onclick();check(el("main").innerHTML.includes("settings-page")&&el("menu").dataset.expanded===undefined,"Mobile settings navigates to its own page");
+click("theme");check(doc.documentElement.dataset.theme==="dark","Theme toggle remains available");
+click("settings-back");check(el("main").innerHTML.includes("home-hero"),"Settings back restores the previous view");
 for(const view of ["today","tasks","projects","decisions","followups","ideas","done","analytics","archive","overview"]){click("view",{view});check(el("main").innerHTML.length>150,`Render ${view}`)}
 click("metric",{key:"critical"});check(el("main").innerHTML.includes("حرجة"),"Interactive priority metric");
 el("search").events.input({target:{value:"Lovista Sales Dashboard"}});check(el("main").innerHTML.includes("1 بند"),"Global search returns source item 141");
