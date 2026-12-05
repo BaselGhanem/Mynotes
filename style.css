@@ -305,3 +305,12 @@ html[data-theme=dark] .primary{color:#143328}
   .pin-key{height:46px}
   .pin-dots{margin-top:4px}
 }
+
+/* Project completion is separate from opening the project. */
+.project-card{display:flex;flex-direction:column;gap:12px;padding:14px}
+.project-detail{flex:1;min-width:0;padding:4px 3px 3px}
+.project-detail:hover .project-name{color:var(--a)}
+.project-name{font-size:15px;line-height:1.5;overflow-wrap:anywhere;text-align:right}
+.project-complete{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--bg);color:var(--a);font-size:12px;font-weight:800}
+.project-complete .ico{width:18px;height:18px}
+.project-complete:hover,.project-complete:active{background:var(--tint)}

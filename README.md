@@ -27,6 +27,8 @@ Tasks are stored under `mynotes:v1` in LocalStorage. The initial seed is loaded 
 - Laptops: persistent sidebar, keyboard-accessible search, two-column overview and a dialog editor.
 - Backup, restore, theme, reminders, install and lock live on a dedicated Settings screen. The mobile Settings button opens that screen directly. Enter the existing four-digit interface PIN with the on-screen keypad, using erase or clear to correct it. The update keeps the existing device-local database and installation identity.
 
+The Open Projects view has a separate **إكمال المشروع** action on each card. It asks for confirmation and completes the project’s active tasks without altering archived entries or overriding incomplete dependencies from outside the batch.
+
 ## Keyboard
 - Ctrl/Cmd + K: global search
 - N: new task when not typing
