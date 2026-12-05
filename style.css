@@ -314,3 +314,12 @@ html[data-theme=dark] .primary{color:#143328}
 .project-complete{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--bg);color:var(--a);font-size:12px;font-weight:800}
 .project-complete .ico{width:18px;height:18px}
 .project-complete:hover,.project-complete:active{background:var(--tint)}
+
+.project-selection{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:9px 11px;margin-bottom:11px}
+.selection-project{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.selection-project strong{text-align:right}
+.selection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.selection-actions>button{min-height:42px}
+.pick-project-task{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:11px;background:var(--tint);cursor:pointer}
+.pick-project-task input{width:20px;height:20px;accent-color:var(--a);cursor:pointer}
+@media(max-width:820px){.selection-actions>button{min-height:44px;padding-inline:9px}.pick-project-task{width:44px}}
