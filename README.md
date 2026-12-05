@@ -27,7 +27,7 @@ Tasks are stored under `mynotes:v1` in LocalStorage. The initial seed is loaded 
 - Laptops: persistent sidebar, keyboard-accessible search, two-column overview and a dialog editor.
 - Backup, restore, theme, reminders, install and lock live on a dedicated Settings screen. The mobile Settings button opens that screen directly. Enter the existing four-digit interface PIN with the on-screen keypad, using erase or clear to correct it. The update keeps the existing device-local database and installation identity.
 
-The Open Projects view has a separate **إكمال المشروع** action on each card. It asks for confirmation and completes the project’s active tasks without altering archived entries or overriding incomplete dependencies from outside the batch.
+Inside a project, **تحديد الكل** selects only visible open tasks, and individual checkboxes can exclude tasks before **إكمال المحدد**. The Open Projects view has a separate **إكمال المشروع** action on each card. It asks for confirmation and completes the project’s active tasks without altering archived entries or overriding incomplete dependencies from outside the batch.
 
 ## Keyboard
 - Ctrl/Cmd + K: global search
@@ -38,4 +38,4 @@ The Open Projects view has a separate **إكمال المشروع** action on ea
 Reminders are evaluated while the app is open and unlocked, including on unlock/visibility changes. System notifications require browser permission; closed-app scheduling requires a separate notification service. Offline caching requires an initial successful online visit. Font loading may fall back to a system font. PWA installation availability depends on browser support and HTTPS. No external analytics or tracking is implemented.
 
 ## Regression testing
-Run `node qa.test.cjs` with a recent Node.js version. 49 checks passed using the committed seed, model and app scripts in a simulated DOM environment. This covers source integrity and functional state transitions, not visual browser rendering, full browser accessibility, real service-worker caching, or live Pages deployment; these still require a real browser check.
+Run `node qa.test.cjs` with a recent Node.js version. The checks run the committed seed, model and app scripts in a simulated DOM environment. This covers source integrity and functional state transitions, not visual browser rendering, full browser accessibility, real service-worker caching, or live Pages deployment; these still require a real browser check.
