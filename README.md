@@ -21,6 +21,12 @@ Priorities, initial statuses and project groups are suggested classifications, n
 
 Tasks are stored under `mynotes:v1` in LocalStorage. The initial seed is loaded only when no saved database exists. Edits are device/browser-specific. Export a JSON backup before clearing browser storage or moving to another device. Restore replaces the local database after confirmation and validates IDs and dependency cycles. The storage adapter can be replaced by a Firebase-backed implementation; no remote sync or Firebase credentials are included.
 
+## Responsive workspace
+
+- Phones: right-side navigation drawer, persistent New/Search/Settings dock, compact filters and a full-screen task editor with an always-visible save action.
+- Laptops: persistent sidebar, keyboard-accessible search, two-column overview and a dialog editor.
+- Backup, restore, theme, reminders, install and lock are grouped under Settings. The update keeps the existing device-local database and installation identity.
+
 ## Keyboard
 - Ctrl/Cmd + K: global search
 - N: new task when not typing
