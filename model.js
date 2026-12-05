@@ -1,0 +1,24 @@
+window.MynotesModel = (function createModel(){
+ const statuses={planned:"مخطط",active:"قيد التنفيذ",review:"بحاجة للتحقق",waiting:"بانتظار إجراء",decision:"بانتظار قرار",idea:"فكرة مستقبلية",done:"مكتمل"};
+ const priorities={critical:"حرجة",high:"عالية",normal:"عادية",low:"منخفضة"};
+ const types={task:"مهمة",project:"مشروع",idea:"فكرة",followup:"متابعة",decision:"قرار"};
+ const localDay=(date=new Date())=>{const d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+ const now=()=>new Date().toISOString();
+ const empty=()=>({id:globalThis.crypto?.randomUUID?.()||`N-${Date.now()}-${Math.random().toString(36).slice(2,9)}`,title:"",sourceText:"",sourcePage:null,category:"عام",subcategory:"",project:"",type:"task",status:"planned",priority:"normal",progress:0,progressKnown:false,due:"",reminder:"",contextDate:"",notes:"",checklist:[],dependencies:[],history:[],archived:false,focus:false,important:false,createdAt:now(),updatedAt:null,completedAt:null});
+ const open=t=>!t.archived&&t.status!=="done";
+ const overdue=(t,day=localDay())=>open(t)&&!!t.due&&t.due<day;
+ const blocked=(t,all)=>t.dependencies.some(id=>all.find(x=>x.id===id)?.status!=="done");
+ const urgent=(t,day=localDay())=>t.priority==="critical"||!!t.due&&t.due<=day;
+ const important=t=>t.important||["critical","high"].includes(t.priority);
+ const score=(t,all,day=localDay())=>({critical:40,high:25,normal:10,low:0}[t.priority]||0)+(overdue(t,day)?40:t.due===day?25:0)+(t.focus?35:0)+(t.status==="active"?8:0)-(blocked(t,all)?100:0)-(t.status==="waiting"||t.status==="idea"||t.status==="decision"?45:0);
+ const recommend=(all,day=localDay())=>all.filter(t=>open(t)&&!blocked(t,all)&&!["idea","decision","waiting"].includes(t.status)).sort((a,b)=>score(b,all,day)-score(a,all,day)||a.id.localeCompare(b.id));
+ const completion=all=>all.length?Math.round(all.reduce((s,t)=>s+(t.status==="done"?100:t.progressKnown?t.progress:0),0)/all.length):0;
+ const known=all=>all.filter(t=>t.progressKnown||t.status==="done").length;
+ const matches=(t,q)=>[t.id,t.title,t.sourceText,t.category,t.subcategory,t.project,t.notes,...t.checklist.map(c=>c.text)].join(" ").toLocaleLowerCase().includes(q.trim().toLocaleLowerCase());
+ const cycle=(tasks,id,deps)=>{const map=new Map(tasks.map(t=>[t.id,t.dependencies]));map.set(id,deps);const visit=(x,path)=>{if(path.has(x))return true;const n=new Set(path);n.add(x);return (map.get(x)||[]).some(y=>visit(y,n))};return visit(id,new Set())};
+ const normalize=(input)=>{if(!input||input.schemaVersion!==1||!Array.isArray(input.tasks))throw Error("صيغة النسخة الاحتياطية غير مدعومة");const ids=new Set();const tasks=input.tasks.map(raw=>{if(!raw||typeof raw.id!=="string"||!raw.id.trim()||ids.has(raw.id)||typeof raw.title!=="string"||!raw.title.trim())throw Error("معرف مكرر أو بند غير صالح");ids.add(raw.id);const t={...empty(),...raw};for(const k of ["title","sourceText","category","subcategory","project","notes","due","reminder","contextDate"])if(typeof t[k]!=="string")t[k]="";if(!t.category)t.category="عام";if(!Object.hasOwn(statuses,t.status)||!Object.hasOwn(priorities,t.priority)||!Object.hasOwn(types,t.type))throw Error("تصنيف أو حالة غير صالحة");t.progress=Math.min(100,Math.max(0,Number(t.progress)||0));t.progressKnown=!!t.progressKnown;t.archived=!!t.archived;t.focus=!!t.focus;t.important=!!t.important;if(!Array.isArray(t.dependencies)||!Array.isArray(t.checklist)||!Array.isArray(t.history))throw Error("بنية تفاصيل غير صالحة");t.dependencies=[...new Set(t.dependencies.map(String))];t.checklist=t.checklist.map(c=>({id:String(c.id),text:String(c.text||""),done:!!c.done}));t.history=t.history.filter(h=>h&&typeof h.at==="string"&&typeof h.action==="string").map(h=>({at:h.at,action:h.action}));if(t.status==="done"){t.progress=100;t.progressKnown=true}return t});if(tasks.some(t=>t.dependencies.some(id=>!ids.has(id))||cycle(tasks,t.id,t.dependencies)))throw Error("تبعيات غير موجودة أو دائرية");return {...input,tasks}};
+ const transition=(t,status)=>{if(!Object.hasOwn(statuses,status))throw Error("حالة غير صالحة");if(status==="done"){t.progress=100;t.progressKnown=true;t.completedAt=now();t.focus=false}else if(t.status==="done"){t.progress=0;t.progressKnown=true;t.completedAt=null}t.status=status;return t};
+ const record=(t,action)=>{t.updatedAt=now();t.history.unshift({at:t.updatedAt,action});return t};
+ const storage={key:"mynotes:v1",load(){const value=localStorage.getItem(this.key);return normalize(value?JSON.parse(value):window.MYNOTES_SEED)},save(data){localStorage.setItem(this.key,JSON.stringify(data))}};
+ return {statuses,priorities,types,localDay,now,empty,open,overdue,blocked,urgent,important,score,recommend,completion,known,matches,cycle,normalize,transition,record,storage};
+})();
