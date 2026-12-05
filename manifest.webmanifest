@@ -1,20 +1,17 @@
 {
   "id": "./",
-  "name": "Mynotes | Personal Command Center",
+  "name": "Mynotes | مساحة لما يهمك",
   "short_name": "Mynotes",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7f7",
-  "theme_color": "#099999",
+  "background_color": "#F6F3EB",
+  "theme_color": "#173B32",
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

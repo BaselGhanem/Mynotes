@@ -25,7 +25,7 @@ Tasks are stored under `mynotes:v1` in LocalStorage. The initial seed is loaded 
 
 - Phones: right-side navigation drawer, persistent New/Search/Settings dock, compact filters and a full-screen task editor with an always-visible save action.
 - Laptops: persistent sidebar, keyboard-accessible search, two-column overview and a dialog editor.
-- Backup, restore, theme, reminders, install and lock are grouped under Settings. The update keeps the existing device-local database and installation identity.
+- Backup, restore, theme, reminders, install and lock live on a dedicated Settings screen. The mobile Settings button opens that screen directly. Enter the existing four-digit interface PIN with the on-screen keypad, using erase or clear to correct it. The update keeps the existing device-local database and installation identity.
 
 ## Keyboard
 - Ctrl/Cmd + K: global search
@@ -36,4 +36,4 @@ Tasks are stored under `mynotes:v1` in LocalStorage. The initial seed is loaded 
 Reminders are evaluated while the app is open and unlocked, including on unlock/visibility changes. System notifications require browser permission; closed-app scheduling requires a separate notification service. Offline caching requires an initial successful online visit. Font loading may fall back to a system font. PWA installation availability depends on browser support and HTTPS. No external analytics or tracking is implemented.
 
 ## Regression testing
-Run `node qa.test.cjs` with a recent Node.js version. 44 checks passed using the committed seed, model and app scripts in a simulated DOM environment. This covers source integrity and functional state transitions, not visual browser rendering, full browser accessibility, real service-worker caching, or live Pages deployment; these still require a real browser check.
+Run `node qa.test.cjs` with a recent Node.js version. 49 checks passed using the committed seed, model and app scripts in a simulated DOM environment. This covers source integrity and functional state transitions, not visual browser rendering, full browser accessibility, real service-worker caching, or live Pages deployment; these still require a real browser check.
